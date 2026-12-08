@@ -9,7 +9,7 @@ jobs:
     name: Deploy to staging
     if: github.event.action == 'labeled' && github.event.label.name == 'staging'
     runs-on: ubuntu-latest
-    environment: staging
+    environment: staging-new
     steps:
       - name: Staging deployment
         run: echo "staging deployment done"
