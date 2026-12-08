@@ -1,0 +1,27 @@
+name: Label Deploy
+
+on:
+  pull_request:
+    types: [labeled, closed]
+
+jobs:
+  deploy-staging:
+    name: Deploy to staging
+    if: github.event.action == 'labeled' && github.event.label.name == 'staging'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Staging deployment
+        run: echo "staging deployment done"
+
+  deploy-production:
+    name: Deploy to production
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.merged == true &&
+      contains(github.event.pull_request.labels.*.name, 'production')
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Production deployment
+        run: echo "production deployment done"
